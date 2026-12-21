@@ -178,6 +178,10 @@ local function get_defaults(opts)
       capabilities.textDocument.completion.completionItem.resolveSupport = {
         properties = { "documentation", "detail", "additionalTextEdits" },
       }
+      -- Nvim 0.13 advertises applyKindSupport, but completion plugins (blink.cmp, nvim-cmp) don't
+      -- merge itemDefaults.data, so resolve loses the file and auto-import breaks.
+      -- @see: https://github.com/saghen/blink.cmp/pull/2697
+      capabilities.textDocument.completion.completionList.applyKindSupport = false
       return capabilities
     end)(),
   }
