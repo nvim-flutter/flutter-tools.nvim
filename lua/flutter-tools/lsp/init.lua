@@ -178,6 +178,9 @@ local function get_defaults(opts)
       capabilities.textDocument.completion.completionItem.resolveSupport = {
         properties = { "documentation", "detail", "additionalTextEdits" },
       }
+      -- This somehow breaks auto import for nvim v0.13, disable the applyKind support for now
+      -- @see: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#completionItemApplyKinds
+      capabilities.textDocument.completion.completionList.applyKindSupport = false
       return capabilities
     end)(),
   }
