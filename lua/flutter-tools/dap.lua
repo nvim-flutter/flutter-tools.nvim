@@ -9,6 +9,7 @@ function M.setup(config)
       if opts.exception_breakpoints and type(opts.exception_breakpoints) == "table" then
         dap.defaults.dart.exception_breakpoints = opts.exception_breakpoints
       end
+      if not paths then return end
       local config_utils = require("flutter-tools.utils.config_utils")
       local projects = config.project
       local project_config = #projects == 1 and projects[1] or nil
