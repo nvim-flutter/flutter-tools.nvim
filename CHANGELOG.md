@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.3.0](https://github.com/nvim-flutter/flutter-tools.nvim/compare/v3.2.0...v3.3.0) (2026-12-23)
+
+
+### Features
+
+* **config:** support env variables in project configurations ([#565](https://github.com/nvim-flutter/flutter-tools.nvim/issues/565)) ([917a00e](https://github.com/nvim-flutter/flutter-tools.nvim/commit/917a00ed6ece9686de2b605d5ea2d8d57bb54e70))
+
+
+### Bug Fixes
+
+* **commands:** don't run :Flutter* commands quietly ([#568](https://github.com/nvim-flutter/flutter-tools.nvim/issues/568)) ([0ff50ae](https://github.com/nvim-flutter/flutter-tools.nvim/commit/0ff50ae646599788c71779ffa47ce46350a35724))
+* **completion:** disable applyKindSupport so auto import should work ([#569](https://github.com/nvim-flutter/flutter-tools.nvim/issues/569)) ([b45e6ee](https://github.com/nvim-flutter/flutter-tools.nvim/commit/b45e6ee72636469a2752dfebb8f35106f0b517c4))
+* **dap:** don't crash at startup when no Flutter SDK is found ([#570](https://github.com/nvim-flutter/flutter-tools.nvim/issues/570)) ([061c6d2](https://github.com/nvim-flutter/flutter-tools.nvim/commit/061c6d2bdef06bfb178b42d5c1bf07185d67c32a))
+* **debugger:** listen for flutter.appStarted from the debug adapter ([#564](https://github.com/nvim-flutter/flutter-tools.nvim/issues/564)) ([0ef43df](https://github.com/nvim-flutter/flutter-tools.nvim/commit/0ef43df05396d5287d180b2f2a962c43f7e498b4)), closes [#563](https://github.com/nvim-flutter/flutter-tools.nvim/issues/563)
+* **vm_service:** don't warn about a lost connection when the app quits ([#567](https://github.com/nvim-flutter/flutter-tools.nvim/issues/567)) ([2d7b894](https://github.com/nvim-flutter/flutter-tools.nvim/commit/2d7b8948c78877518e4102a2e3f86916f5fa3870))
+* **vm_service:** reconnect when the connection to the VM service drops ([#566](https://github.com/nvim-flutter/flutter-tools.nvim/issues/566)) ([d6ba801](https://github.com/nvim-flutter/flutter-tools.nvim/commit/d6ba801b59e90abd2013346fbba0015673e1b641))
+
 ## [3.2.0](https://github.com/nvim-flutter/flutter-tools.nvim/compare/v3.1.0...v3.2.0) (2026-10-06)
 
 
