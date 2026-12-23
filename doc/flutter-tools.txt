@@ -1,5 +1,5 @@
 *flutter-tools.txt*
-                           For Neovim >= 0.11    Last change: 2026 November 20
+                           For Neovim >= 0.11    Last change: 2026 December 23
 
 ==============================================================================
 Table of Contents                            *flutter-tools-table-of-contents*
@@ -37,7 +37,7 @@ RELATED PLUGINS             *flutter-tools-flutter-tools.nvim-related-plugins*
 - flutter-icons.nvim <https://github.com/sidlatau/flutter-icons.nvim> - inline Material icon previews for `Icons.*` and `Symbols.*`, rendered in completion docs, LSP hovers and inline in your code.
 
 
-NEW TO NEOVIM’S LSP CLIENT?*flutter-tools-flutter-tools.nvim-new-to-neovim’s-lsp-client?*
+NEW TO NEOVIM’S LSP CLIENT? *flutter-tools-flutter-tools.nvim-new-to-neovim’s-lsp-client?*
 
 _Skip this section if you have already configured nvim lsp._
 
