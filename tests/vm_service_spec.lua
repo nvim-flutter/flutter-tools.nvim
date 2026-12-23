@@ -177,9 +177,7 @@ describe("vm_service", function()
 
     before_each(function()
       notify, warnings, infos = ui.notify, {}, {}
-      ui.notify = function(msg, level)
-        table.insert(level == ui.WARN and warnings or infos, msg)
-      end
+      ui.notify = function(msg, level) table.insert(level == ui.WARN and warnings or infos, msg) end
     end)
 
     after_each(function() ui.notify = notify end)
