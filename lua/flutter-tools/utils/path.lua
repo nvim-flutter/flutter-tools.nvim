@@ -227,6 +227,8 @@ end
 
 function M.is_flutter_dependency_path(full_path)
   if not full_path or full_path == "" then return false end
+  local pub_cache = M.pub_cache_dir()
+  if pub_cache and vim.fs.relpath(pub_cache, full_path) then return true end
   local path_parts = { [[.pub-cache]], [[Pub\Cache]], [[/fvm/versions/]] }
   for _, path_part in ipairs(path_parts) do
     if full_path:find(path_part, nil, true) then return true end

@@ -151,6 +151,46 @@ describe("path.is_flutter_dependency_path", function()
     assert.is_true(path.is_flutter_dependency_path(file_path))
   end)
 
+  describe("when PUB_CACHE is configured", function()
+    local original_pub_cache
+
+    before_each(function()
+      original_pub_cache = vim.env.PUB_CACHE
+      vim.env.PUB_CACHE = vim.fs.joinpath(test_dir, "shared-cache")
+    end)
+
+    after_each(function() vim.env.PUB_CACHE = original_pub_cache end)
+
+    it("should detect dependencies inside the configured pub cache", function()
+      local file_path =
+        vim.fs.joinpath(vim.env.PUB_CACHE, "hosted", "pub.dev", "http-1.2.0", "lib", "http.dart")
+      assert.is_true(path.is_flutter_dependency_path(file_path))
+    end)
+
+    it("should not detect files in a directory with the same prefix", function()
+      local file_path = vim.fs.joinpath(test_dir, "shared-cache-tools", "lib", "main.dart")
+      assert.is_false(path.is_flutter_dependency_path(file_path))
+    end)
+
+    it("should reuse the active Dart root when opening a cached package", function()
+      local package_dir = vim.fs.joinpath(vim.env.PUB_CACHE, "hosted", "pub.dev", "http-1.2.0")
+      local lib_dir = vim.fs.joinpath(package_dir, "lib")
+      vim.fn.mkdir(lib_dir, "p")
+      vim.fn.writefile({ "name: http" }, vim.fs.joinpath(package_dir, "pubspec.yaml"))
+      local file_path = vim.fs.joinpath(lib_dir, "http.dart")
+      vim.fn.writefile({}, file_path)
+
+      local lsp_utils = require("flutter-tools.lsp.utils")
+      local get_dartls_client = lsp_utils.get_dartls_client
+      lsp_utils.get_dartls_client = function() return { config = { root_dir = project } } end
+      local ok, root = pcall(require("flutter-tools.lsp").get_project_root_dir, file_path)
+      lsp_utils.get_dartls_client = get_dartls_client
+
+      assert.is_true(ok)
+      assert.are.equal(project, root)
+    end)
+  end)
+
   it("should handle missing paths", function()
     assert.is_false(path.is_flutter_dependency_path(nil))
     assert.is_false(path.is_flutter_dependency_path(""))
